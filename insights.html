@@ -153,8 +153,8 @@ const tabs = [...document.querySelectorAll('.filter-tab')];
 
 function render(cat) {
   const list = cat === 'All' ? INSIGHTS : INSIGHTS.filter(a => a.category === cat);
-  grid.innerHTML = list.map(a => `
-    <a class="card" href="insight-article.html?slug=${encodeURIComponent(a.slug)}">
+  grid.innerHTML = list.map((a, idx) => `
+    <a class="card card-enter" style="animation-delay:${idx * 65}ms" href="insight-article.html?slug=${encodeURIComponent(a.slug)}">
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <span class="card-num">${a.category}</span>
         <span class="placeholder-tag">${a.status}</span>

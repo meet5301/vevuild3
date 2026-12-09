@@ -307,8 +307,8 @@ function renderRoles(filter) {
     return;
   }
 
-  rolesList.innerHTML = items.map(r => `
-    <details class="role-card">
+  rolesList.innerHTML = items.map((r, idx) => `
+    <details class="role-card card-enter" style="animation-delay:${idx * 60}ms">
       <summary class="role-summary">
         <div>
           <h3>${r.title}</h3>

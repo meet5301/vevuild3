@@ -143,8 +143,8 @@
 import { INDUSTRIES } from './data.js';
 const grid = document.querySelector('#industriesGrid');
 grid.innerHTML = INDUSTRIES.map((item, idx) => `
-  <article class="card">
-    <span class="card-num">0${idx + 1}</span>
+  <article class="card is-interactive card-enter" style="animation-delay:${idx * 55}ms">
+    <span class="card-num">SECTOR 0${idx + 1}</span>
     <h3>${item.name}</h3>
     <p>${item.summary}</p>
     <span class="placeholder-tag" style="margin-top:auto">${item.note}</span>

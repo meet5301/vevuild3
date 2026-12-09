@@ -1,4 +1,4 @@
-/* VeVuild Technologies — Home Hero 3D Scroll Ride */
+/* VeVuild Technologies — Home Hero 3D Sector Network Ride */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -8,12 +8,26 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nogl = q.get('nogl') === '1';
 if (calm || nogl) document.documentElement.classList.add('calm');
 
+/* Desktop-only 1-second VeVuild intro splash */
+const splash = $('#introSplash');
+if (splash) {
+  if (calm || innerWidth < 901) {
+    splash.remove();
+  } else {
+    setTimeout(() => {
+      splash.classList.add('is-done');
+      setTimeout(() => splash.remove(), 450);
+    }, 950);
+  }
+}
+
 let scene = null;
 let raf = 0;
 let last = 0;
 let vis = true;
 let jump0 = 0;
 let leg = -1;
+let lastUiP = -1;
 
 const cross = $('.cross');
 const stage = $('.stage');
@@ -24,30 +38,7 @@ const stepBar = $('#stepB');
 const legs = $$('.legs li');
 const jb = $$('.jump button');
 
-const KEYS = {
-  wide: [
-    [0, -2.75, -1.3, 10.2, -2.9, -3.3, -10, 32],
-    [0.1, -2.6, -1.1, 10.6, -2.7, -3.5, -10, 32],
-    [0.27, -5.4, 0.9, 10.5, -0.6, -6, -6, 36],
-    [0.46, 1.2, 15.5, 3.2, -1.6, -20, -1.2, 40],
-    [0.6, 2, 14, 8, -3, -16, -6, 40],
-    [0.78, 9.5, -3.4, 9.4, -2, -2, -2, 38],
-    [0.97, -2.6, 3.4, 12.6, -2, -4.4, -12, 42],
-    [1, -2.6, 3.6, 12.6, -2, -4.4, -12, 42]
-  ],
-  tall: [
-    [0, -0.2, -1.6, 13.5, -0.2, -3.4, -10, 38],
-    [0.1, -0.2, -1.5, 13.8, -0.2, -3.4, -10, 38],
-    [0.27, -6.6, 2.4, 14, 1, -5.4, -6, 44],
-    [0.46, 0.6, 19, 3.2, -0.6, -20, -1.2, 46],
-    [0.6, 1, 18, 9, -2, -16, -6, 46],
-    [0.78, 10, -2.6, 12.5, -1, -3, -2, 46],
-    [0.97, 1.5, 6.4, 16, 2, -3.4, -12, 48],
-    [1, 1.5, 6.6, 16, 2, -3.4, -12, 48]
-  ]
-};
-
-const LEGP = [0, 0.2, 0.38, 0.62, 0.9];
+const LEGP = [0, 0.26, 0.47, 0.68, 0.89];
 
 function progress() {
   if (calm || nogl) return jump0;
@@ -56,6 +47,9 @@ function progress() {
 }
 
 function ui(p) {
+  if (Math.abs(p - lastUiP) < 0.0004) return;
+  lastUiP = p;
+
   const k = clamp(p / 0.06, 0, 1);
   if (heroCopy) {
     heroCopy.style.opacity = String(1 - k);
@@ -65,22 +59,22 @@ function ui(p) {
 
   let i = 0;
   LEGP.forEach((v, n) => {
-    if (p >= v - 0.02) i = n;
+    if (p >= v) i = n;
   });
 
   if (i !== leg) {
     leg = i;
     legs.forEach((l, n) => l.classList.toggle('on', n === i));
     jb.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    if (stepNum) stepNum.textContent = `Step ${i + 1} / 5`;
   }
 
-  if (stepNum) stepNum.textContent = `Step ${i + 1} / 5`;
   if (stepBar) stepBar.style.transform = `scaleX(${0.15 + p * 0.85})`;
 }
 
 jb.forEach((b, i) => {
   b.addEventListener('click', () => {
-    const p = [0.08, 0.24, 0.46, 0.72, 1][i];
+    const p = [0.16, 0.36, 0.58, 0.78, 1][i];
     if (calm || nogl) {
       jump0 = p;
       ui(p);
@@ -134,11 +128,10 @@ async function initScene() {
   if (calm || nogl) return;
   try {
     const saveData = navigator.connection?.saveData === true;
-    const { build } = await import('./scene.js');
+    const { build } = await import('./scene.js?v=7');
     const s = await build(gl, {
       small: innerWidth < 800,
-      light: innerWidth < 800 || saveData,
-      keys: KEYS
+      light: innerWidth < 800 || saveData
     });
     const fit = () => s.size(stage.clientWidth, stage.clientHeight);
     fit();
@@ -163,7 +156,7 @@ async function initScene() {
   }
 }
 
-/* Defer three.js import and WebGL setup until after first paint */
+/* Import three.js and build scene immediately after first paint */
 if (!calm && !nogl) {
-  requestAnimationFrame(() => requestAnimationFrame(initScene));
+  requestAnimationFrame(initScene);
 }

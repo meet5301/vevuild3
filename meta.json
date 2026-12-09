@@ -7,9 +7,10 @@
   "fonts": ["Sora", "Inter"],
   "palette": ["#232a68", "#8a5c9c", "#ffb27a", "#e7e1f1", "#a5432b", "#d8232f", "#f5b915"],
   "tech": [
-    "three.js dusk valley scene with instanced buildings, lit windows and catenary lines",
-    "Pinned 5-stage scroll ride hero with camera keyframing",
-    "Sagging-wire SVG header navigation",
+    "three.js 3D dusk Sector Network over geometric indigo terrain, hex spires and glowing spatial grid",
+    "Pinned 5-stage scroll fly-through camera anchored to each sector hub",
+    "Sagging-wire SVG header navigation with cross-document View Transitions",
+    "Pointer-tracked spotlight cards and staggered scroll reveals",
     "Data-driven Products, Industries, Careers and Insights templates",
     "Static WebP fallback for reduced-motion and non-WebGL environments"
   ],

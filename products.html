@@ -153,8 +153,8 @@
 <script type="module">
 import { PRODUCTS } from './data.js';
 const grid = document.querySelector('#productsGrid');
-grid.innerHTML = PRODUCTS.map(p => `
-  <article class="card">
+grid.innerHTML = PRODUCTS.map((p, idx) => `
+  <article class="card is-interactive card-enter" style="animation-delay:${idx * 65}ms">
     <span class="placeholder-tag">${p.status}</span>
     <h3>${p.name}</h3>
     <p><strong>${p.tagline}</strong></p>

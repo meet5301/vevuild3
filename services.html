@@ -254,5 +254,19 @@
 </footer>
 
 <script type="module" src="site.js"></script>
+<script type="module">
+const sections = [...document.querySelectorAll('.service-block')];
+const chips = [...document.querySelectorAll('.anchor-nav .chip')];
+if (sections.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        chips.forEach(c => c.classList.toggle('is-active', c.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+</script>
 </body>
 </html>

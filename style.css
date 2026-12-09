@@ -407,8 +407,114 @@ button.hang:active {
   }
 }
 
+/* Desktop-Only 1-Second Intro Splash */
+.intro-splash {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .intro-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(58% 58% at 50% 48%, rgb(138 92 156 / 0.34), transparent 72%),
+      linear-gradient(160deg, var(--dark) 0%, var(--top) 100%);
+    transition: opacity 0.42s var(--ease-out), transform 0.42s var(--ease-out);
+  }
+
+  .intro-splash.is-done {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+  }
+
+  .intro-splash-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .intro-splash-word {
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: clamp(72px, 11vw, 172px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: #fff8ec;
+    text-shadow: 0 12px 48px rgb(10 12 36 / 0.65);
+    animation: splashWordIn 0.55s var(--ease-out) both;
+  }
+
+  .intro-splash-line {
+    width: min(260px, 32vw);
+    height: 3px;
+    border-radius: 99px;
+    background: rgb(255 243 227 / 0.16);
+    overflow: hidden;
+  }
+
+  .intro-splash-line i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--low));
+    transform-origin: 0 50%;
+    animation: splashFill 0.9s linear forwards;
+  }
+
+  @keyframes splashWordIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes splashFill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+html.calm .intro-splash {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .intro-splash {
+    display: none !important;
+  }
+}
+
+/* Top Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--low));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
 /* ---------- Buttons, Chips & Shared UI ---------- */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -421,7 +527,21 @@ button.hang:active {
   font-size: 15px;
   text-decoration: none;
   border: 2px solid transparent;
-  transition: transform 0.35s var(--ease-spring), background-color 0.25s, border-color 0.25s, color 0.25s;
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.3s ease;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 0.35) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
 }
 
 .btn:hover {
@@ -609,15 +729,15 @@ button.hang:active {
   backdrop-filter: blur(6px);
 }
 
-/* Ride Legs (Steps 1-5) */
+/* Ride Legs (Steps 1-5) — clean floating typography over 3D scene */
 .legs {
   list-style: none;
   padding: 0;
   position: absolute;
   left: var(--gutter);
-  bottom: clamp(106px, 14vh, 148px);
-  width: min(520px, calc(100% - 2 * var(--gutter)));
-  height: 190px;
+  bottom: clamp(92px, 12vh, 134px);
+  width: min(560px, calc(100% - 2 * var(--gutter)));
+  min-height: 220px;
   color: #fff8ec;
   pointer-events: none;
   z-index: 2;
@@ -626,29 +746,81 @@ button.hang:active {
 .legs li {
   position: absolute;
   inset: auto 0 0;
+  padding: 0;
   opacity: 0;
   transform: translateY(22px);
+  pointer-events: none;
   transition: opacity 0.35s ease, transform 0.65s var(--ease-spring);
 }
 
-.legs h2 {
-  font-size: clamp(32px, 4vw, 60px);
-  margin-bottom: 10px;
-  color: #fff8ec;
-  text-shadow: 0 0 26px rgb(12 12 40 / 0.7);
+.leg-badge {
+  display: inline-block;
+  font-family: var(--disp);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--leg-accent, var(--gold));
+  text-shadow: 0 2px 14px rgb(12 12 40 / 0.9);
+  margin-bottom: 8px;
 }
 
-.legs p {
-  max-width: 42ch;
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.45;
+.legs h2 {
+  font-size: clamp(34px, 4.2vw, 60px);
+  margin-bottom: 10px;
+  color: #fff8ec;
+  text-shadow: 0 2px 28px rgb(12 12 40 / 0.85), 0 0 8px rgb(12 12 40 / 0.7);
+}
+
+.legs .leg-lead {
+  max-width: 44ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff8ec;
+  text-shadow: 0 2px 18px rgb(12 12 40 / 0.92), 0 0 6px rgb(12 12 40 / 0.8);
+}
+
+.legs .leg-sub {
+  margin-top: 8px;
+  max-width: 48ch;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.5;
   color: var(--cream);
-  text-shadow: 0 0 14px rgb(12 12 40 / 0.9), 0 0 4px rgb(12 12 40 / 0.7);
+  opacity: 0.94;
+  text-shadow: 0 2px 16px rgb(12 12 40 / 0.95), 0 0 4px rgb(12 12 40 / 0.85);
+}
+
+.leg-chips {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leg-chips .chip {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 13px;
+  background: rgb(35 42 104 / 0.68);
+}
+
+.leg-chips .chip-cta {
+  background: var(--gold);
+  color: var(--goldInk);
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.leg-chips .chip-cta:hover {
+  background: var(--gold-hover);
+  color: var(--goldInk);
 }
 
 .stage.past .legs li.on {
   opacity: 1;
   transform: none;
+  pointer-events: auto;
 }
 
 /* Step Readout */
@@ -745,8 +917,20 @@ button.hang:active {
   }
 
   .legs {
-    bottom: 84px;
-    height: 160px;
+    bottom: 74px;
+    min-height: 180px;
+  }
+
+  .legs li {
+    padding: 0;
+  }
+
+  .legs .leg-sub {
+    display: none;
+  }
+
+  .leg-chips {
+    margin-top: 10px;
   }
 
   .step-readout {
@@ -888,15 +1072,48 @@ button.hang:active {
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: clamp(22px, 2.5vw, 32px);
-  background: rgb(17 20 47 / 0.55);
+  background: rgb(17 20 47 / 0.58);
   border: 2px solid var(--border-dark);
-  border-radius: 14px;
+  border-radius: 16px;
   text-decoration: none;
-  transition: border-color 0.25s, transform 0.35s var(--ease-spring), background-color 0.25s;
+  transition: border-color 0.25s, transform 0.35s var(--ease-spring), background-color 0.25s, box-shadow 0.35s var(--ease-out);
+}
+
+.card::before,
+.role-card::before,
+.cta-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgb(245 185 21 / 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card > *,
+.role-card > *,
+.cta-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover::before,
+.role-card:hover::before,
+.cta-box:hover::before {
+  opacity: 1;
+}
+
+.surface-panel .card::before,
+.surface-panel .role-card::before {
+  background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgb(35 42 104 / 0.08), transparent 60%);
 }
 
 .surface-panel .card {
@@ -911,13 +1128,17 @@ button.hang:active {
   border-color: rgb(255 243 227 / 0.35);
 }
 
-a.card:hover {
+a.card:hover,
+.card.is-interactive:hover {
   border-color: var(--gold);
   transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgb(17 20 47 / 0.55);
 }
 
-.surface-panel a.card:hover {
+.surface-panel a.card:hover,
+.surface-panel .card.is-interactive:hover {
   border-color: var(--red);
+  box-shadow: 0 18px 36px -18px rgb(27 31 82 / 0.22);
 }
 
 .card-num {
@@ -952,6 +1173,33 @@ a.card:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: transform 0.3s var(--ease-spring), color 0.25s;
+}
+
+a.card:hover .card-link {
+  transform: translateX(4px);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.surface-panel .card::after {
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+
+a.card:hover::after,
+.card.is-interactive:hover::after {
+  opacity: 0.9;
 }
 
 .surface-panel .card-link {
@@ -1021,6 +1269,8 @@ a.card:hover {
 }
 
 .cta-box {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1047,9 +1297,28 @@ a.card:hover {
 
 /* ---------- Inner Page Header ---------- */
 .page-hero {
+  position: relative;
+  overflow: hidden;
   padding: clamp(132px, 15vw, 176px) 0 clamp(48px, 6vw, 80px);
   background: linear-gradient(170deg, var(--top) 0%, #343072 60%, #5c3a6e 100%);
   color: var(--cream);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgb(255 178 122 / 0.22), transparent 46%),
+    radial-gradient(rgb(255 243 227 / 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.25));
+  pointer-events: none;
+}
+
+.page-hero > .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .page-hero h1 {
@@ -1103,14 +1372,42 @@ a.card:hover {
   margin-top: 18px;
 }
 
+.anchor-nav .chip.is-active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
 .service-list li {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 10px;
   background: #ffffff;
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-light);
+  transition: transform 0.3s var(--ease-spring), border-color 0.25s, box-shadow 0.25s;
+}
+
+.service-list li:hover {
+  transform: translateX(4px);
+  border-color: var(--red);
+  box-shadow: 0 8px 20px -14px rgb(27 31 82 / 0.25);
+}
+
+@keyframes cardFilterIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-enter {
+  animation: cardFilterIn 0.36s var(--ease-out) both;
 }
 
 .service-list li::before {
@@ -1184,11 +1481,18 @@ a.card:hover {
 }
 
 .role-card {
+  position: relative;
+  overflow: hidden;
   background: #ffffff;
   color: var(--panelInk);
   border: 2px solid rgb(27 31 82 / 0.2);
   border-radius: 14px;
-  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.3s var(--ease-out);
+}
+
+.role-card[open] {
+  border-color: var(--ink);
+  box-shadow: 0 16px 34px -18px rgb(27 31 82 / 0.24);
 }
 
 .role-summary {

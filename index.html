@@ -14,10 +14,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
+<div class="intro-splash" id="introSplash" aria-hidden="true">
+  <div class="intro-splash-inner">
+    <span class="intro-splash-word">VeVuild</span>
+    <span class="intro-splash-line"><i></i></span>
+  </div>
+</div>
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="wire">
@@ -63,7 +70,7 @@
   <!-- 1) HERO: Pinned 3D Scroll Ride -->
   <section class="cross" aria-label="VeVuild Technologies overview and engineering journey">
     <div class="stage">
-      <img class="still" src="assets/still.webp" alt="" width="1600" height="1000">
+      <img class="still" src="assets/still.webp?v=7" alt="" width="1600" height="1000">
       <canvas id="gl" aria-hidden="true"></canvas>
       <div class="veil" aria-hidden="true"></div>
 
@@ -85,25 +92,56 @@
       </div>
 
       <ol class="legs" aria-label="How VeVuild delivers technology">
-        <li class="on">
+        <li class="on" style="--leg-accent:#f5b915">
+          <span class="leg-badge">Stage 01 &middot; Discovery</span>
           <h2>Understand</h2>
-          <p>We start with the problem, not the technology.</p>
+          <p class="leg-lead">We start with the problem, not the technology.</p>
+          <p class="leg-sub">We work from real business problems to define clear goals and the simplest path forward.</p>
+          <div class="leg-chips">
+            <a class="chip" href="services.html#ai-ml">AI &amp; Machine Learning</a>
+            <a class="chip" href="services.html#cloud">Technology Planning</a>
+          </div>
         </li>
-        <li>
+        <li style="--leg-accent:#ffb27a">
+          <span class="leg-badge">Stage 02 &middot; Experience &amp; Systems</span>
           <h2>Design</h2>
-          <p>We shape clear, simple experiences before writing code.</p>
+          <p class="leg-lead">We shape clear, simple experiences before writing code.</p>
+          <p class="leg-sub">Usability, clear flows and prototyping ensure every screen works for real users.</p>
+          <div class="leg-chips">
+            <a class="chip" href="services.html#web-mobile">UI/UX &amp; Prototyping</a>
+            <a class="chip" href="services.html#custom-software">Custom Software</a>
+          </div>
         </li>
-        <li>
+        <li style="--leg-accent:#d8232f">
+          <span class="leg-badge">Stage 03 &middot; Engineering &amp; AI</span>
           <h2>Build</h2>
-          <p>We engineer for quality, security and scale from day one.</p>
+          <p class="leg-lead">We engineer for quality, security and scale from day one.</p>
+          <p class="leg-sub">Intelligent software, AI automation and connected APIs built with care.</p>
+          <div class="leg-chips">
+            <a class="chip" href="services.html#automation">AI Automation</a>
+            <a class="chip" href="services.html#web-mobile">Web &amp; Mobile Apps</a>
+            <a class="chip" href="services.html#api-integration">API &amp; Integration</a>
+          </div>
         </li>
-        <li>
+        <li style="--leg-accent:#3fa7e0">
+          <span class="leg-badge">Stage 04 &middot; Cloud &amp; Architecture</span>
           <h2>Scale</h2>
-          <p>We choose architecture that grows with your users, data and ambitions.</p>
+          <p class="leg-lead">We choose architecture that grows with your users, data and ambitions.</p>
+          <p class="leg-sub">Reliable cloud infrastructure, continuous delivery and security practices for global markets.</p>
+          <div class="leg-chips">
+            <a class="chip" href="services.html#cloud">Cloud Solutions</a>
+            <a class="chip" href="services.html#api-integration">System Integration</a>
+          </div>
         </li>
-        <li>
+        <li style="--leg-accent:#13925a">
+          <span class="leg-badge">Stage 05 &middot; Evolution &amp; Support</span>
           <h2>Improve</h2>
-          <p>We measure, learn and keep refining after launch.</p>
+          <p class="leg-lead">We measure, learn and keep refining after launch.</p>
+          <p class="leg-sub">Long-term maintenance, monitoring and continuous refinement keep your products ahead.</p>
+          <div class="leg-chips">
+            <a class="chip" href="services.html#custom-software">Long-Term Support</a>
+            <a class="chip chip-cta" href="contact.html">Start a Conversation &rarr;</a>
+          </div>
         </li>
       </ol>
 
@@ -323,7 +361,7 @@
   </div>
 </footer>
 
-<script type="module" src="site.js"></script>
-<script type="module" src="home.js"></script>
+<script type="module" src="site.js?v=7"></script>
+<script type="module" src="home.js?v=7"></script>
 </body>
 </html>
